@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 export function CreateTodo(props) {
@@ -5,63 +6,67 @@ export function CreateTodo(props) {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
 
+    async function addTodo() {
+        const res = await fetch("http://localhost:3000/todo", {
+            method: "POST",
+            body: JSON.stringify({
+                title: title,
+                description: description
+            }),
+            headers: {
+                "Content-type": "application/json"
+            }
+        });
+
+        const json = await res.json();
+
+        if (!res.ok) {
+            alert(json.msg || "Could not add Todo");
+            return;
+        }
+
+        alert("Todo added!");
+
+        props.onTodoCreated();
+
+        setTitle("");
+        setDescription("");
+    }
+
     return (
         <div>
-
             <input
                 id="title"
-                style={{
-                    padding: 10,
-                    margin: 10
-                }}
+                style={{ padding: 10, margin: 10 }}
                 type="text"
                 placeholder="title"
+                value={title}
                 onChange={function(e) {
-                    const value = e.target.value;
                     setTitle(e.target.value);
                 }}
             />
+
             <br />
 
             <input
                 id="des"
-                style={{
-                    padding: 10,
-                    margin: 10
-                }}
+                style={{ padding: 10, margin: 10 }}
                 type="text"
                 placeholder="description"
+                value={description}
                 onChange={function(e) {
-                    const value = e.target.value;
                     setDescription(e.target.value);
                 }}
             />
+
             <br />
 
             <button
-                style={{
-                    padding: 10,
-                    margin: 10
-                }}
-                onClick={() => {
-                    fetch("http://localhost:3000/todo", {
-                        method: "POST",
-                        body: JSON.stringify({
-                            title: title,
-                            description: description
-                        }),
-                        headers: {
-                            "Content-type": "application/json"
-                        }
-                    })
-                    .then(async function(res) {
-                        const json = await res.json();
-                        alert("Todo added");
-                    })
-                }}
+                style={{ padding: 10, margin: 10 }}
+                onClick={addTodo}
             >
                 Add a todo
             </button>
-            </div>
+        </div>
     );
 }
