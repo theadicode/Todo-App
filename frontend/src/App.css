@@ -1,0 +1,397 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #F7F3FF;
+  color: #49335F;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-container {
+  min-height: 100vh;
+  padding: 55px 20px;
+  background:
+    radial-gradient(circle at 10% 10%, #E8DDFB 0, transparent 30%),
+    radial-gradient(circle at 90% 80%, #EADCFB 0, transparent 30%),
+    linear-gradient(135deg, #F9F6FF, #F0E8FC);
+}
+
+.dashboard {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* HERO */
+
+.hero {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.eyebrow,
+.section-label {
+  color: #9670D5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 64px);
+  font-weight: 600;
+  margin: 12px 0;
+  color: #49335F;
+}
+
+.hero-subtitle {
+  color: #88799A;
+  font-size: 15px;
+}
+
+/* PROGRESS */
+
+.progress-card,
+.create-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(199, 169, 242, 0.3);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 12px 35px rgba(91, 61, 126, 0.07);
+  margin-bottom: 25px;
+}
+
+.progress-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.progress-info h2 {
+  font-size: 18px;
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.progress-percentage {
+  font-size: 25px;
+  font-weight: 800;
+  color: #9670D5;
+}
+
+.progress-track {
+  height: 10px;
+  width: 100%;
+  background: #EEE6F8;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #C7A9F2, #9670D5);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+/* CREATE TODO */
+
+.create-heading,
+.tasks-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.create-heading h2,
+.tasks-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.sparkle {
+  font-size: 35px;
+  color: #C7A9F2;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+  color: #624B78;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid #E5D9F3;
+  background: #FBF9FF;
+  border-radius: 13px;
+  padding: 14px 16px;
+  color: #49335F;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #A987E0;
+  box-shadow: 0 0 0 4px rgba(169, 135, 224, 0.13);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #B2A5C1;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.add-button {
+  border: none;
+  border-radius: 13px;
+  padding: 14px 23px;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(135deg, #B99AE9, #8960C8);
+  box-shadow: 0 7px 17px rgba(137, 96, 200, 0.25);
+  transition: 0.2s ease;
+}
+
+.add-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(137, 96, 200, 0.3);
+}
+
+.add-button span {
+  font-size: 18px;
+  margin-right: 5px;
+}
+
+.form-message {
+  margin-top: 13px;
+  font-size: 13px;
+  color: #8960C8;
+  font-weight: 600;
+}
+
+/* TASKS */
+
+.tasks-section {
+  margin-top: 40px;
+}
+
+.tasks-heading {
+  margin-bottom: 20px;
+}
+
+.task-count {
+  background: #E8DDFB;
+  color: #7955B1;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.todos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.todo-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #E9DDF7;
+  border-radius: 21px;
+  padding: 23px;
+  box-shadow: 0 9px 25px rgba(91, 61, 126, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.todo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(91, 61, 126, 0.12);
+}
+
+.todo-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 19px;
+}
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 30px;
+}
+
+.status-badge.pending {
+  background: #F2EAFD;
+  color: #8960C8;
+}
+
+.status-badge.done {
+  background: #E8F3E9;
+  color: #54845B;
+}
+
+.todo-sparkle {
+  color: #C7A9F2;
+  font-size: 20px;
+}
+
+.todo-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+}
+
+.todo-description {
+  color: #93859F;
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 42px;
+  overflow-wrap: anywhere;
+}
+
+.complete-button {
+  margin-top: 22px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #C7A9F2;
+  border-radius: 12px;
+  color: #7955B1;
+  background: #F7F1FF;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.complete-button:hover:not(:disabled) {
+  background: #9670D5;
+  color: white;
+}
+
+.complete-button:disabled {
+  cursor: default;
+}
+
+.completed-card {
+  background: #FCFAFE;
+  opacity: 0.8;
+}
+
+.completed-card h3 {
+  text-decoration: line-through;
+  text-decoration-color: #BDA6D8;
+  color: #9689A3;
+}
+
+.completed-button {
+  background: #EDF5ED;
+  border-color: #D4E8D5;
+  color: #54845B;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px dashed #C7A9F2;
+  border-radius: 22px;
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 42px;
+  margin-bottom: 14px;
+}
+
+.empty-state h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  color: #93859F;
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  margin-top: 55px;
+  color: #A394B5;
+  font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .app-container {
+    padding: 35px 15px;
+  }
+
+  .hero {
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .progress-card,
+  .create-card {
+    padding: 21px;
+    border-radius: 19px;
+  }
+
+  .todos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .create-heading h2,
+  .tasks-heading h2 {
+    font-size: 24px;
+  }
+
+  .progress-info h2 {
+    font-size: 15px;
+  }
+}

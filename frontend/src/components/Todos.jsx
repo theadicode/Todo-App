@@ -1,5 +1,5 @@
 
- 
+
 export function Todos({ todos = [], onTodoUpdated }) {
 
     async function markCompleted(id) {
@@ -23,21 +23,45 @@ export function Todos({ todos = [], onTodoUpdated }) {
         onTodoUpdated();
     }
 
+    if (todos.length === 0) {
+        return (
+            <div className="empty-state">
+                <div className="empty-icon">☁️</div>
+                <h3>Your space is still empty</h3>
+                <p>Add your first task above and make today count!</p>
+            </div>
+        );
+    }
+
     return (
-        <div>
+        <div className="todos-grid">
             {todos.map(function(todo) {
                 return (
-                    <div key={todo._id}>
-                        <h1>{todo.title}</h1>
-                        <h2>{todo.description}</h2>
+                    <div
+                        className={`todo-card ${todo.completed ? "completed-card" : ""}`}
+                        key={todo._id}
+                    >
+                        <div className="todo-card-top">
+                            <span className={`status-badge ${todo.completed ? "done" : "pending"}`}>
+                                {todo.completed ? "✓ Completed" : "○ In progress"}
+                            </span>
+                            <span className="todo-sparkle">✦</span>
+                        </div>
+
+                        <h3>{todo.title}</h3>
+
+                        <p className="todo-description">
+                            {todo.description}
+                        </p>
 
                         <button
+                            className={`complete-button ${todo.completed ? "completed-button" : ""}`}
                             disabled={todo.completed}
                             onClick={() => markCompleted(todo._id)}
                         >
                             {todo.completed
-                                ? "Completed"
-                                : "Mark as Completed"}
+                                ? "All done! ✓"
+                                : "Mark as completed →"}
                         </button>
                     </div>
                 );

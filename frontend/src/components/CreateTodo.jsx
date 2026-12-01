@@ -1,17 +1,21 @@
 
 
 
-
-
-
 import { useState } from "react";
 
 export function CreateTodo(props) {
-
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
+    const [message, setMessage] = useState("");
 
-    async function addTodo() {
+    async function addTodo(e) {
+        e.preventDefault();
+
+        if (!title.trim() || !description.trim()) {
+            setMessage("Please fill in both fields ✨");
+            return;
+        }
+
         const res = await fetch("https://todo-app-ebfg.onrender.com/todo", {
             method: "POST",
             body: JSON.stringify({
@@ -26,12 +30,11 @@ export function CreateTodo(props) {
         const json = await res.json();
 
         if (!res.ok) {
-            alert(json.msg || "Could not add Todo");
+            setMessage(json.msg || "Could not add Todo");
             return;
         }
 
-        alert("Todo added!");
-
+        setMessage("Your task has been added! 💜");
         props.onTodoCreated();
 
         setTitle("");
@@ -39,39 +42,46 @@ export function CreateTodo(props) {
     }
 
     return (
-        <div>
-            <input
-                id="title"
-                style={{ padding: 10, margin: 10 }}
-                type="text"
-                placeholder="title"
-                value={title}
-                onChange={function(e) {
-                    setTitle(e.target.value);
-                }}
-            />
+        <section className="create-card">
+            <div className="create-heading">
+                <div>
+                    <p className="section-label">A FRESH START</p>
+                    <h2>Add something new</h2>
+                </div>
+                <span className="sparkle">✦</span>
+            </div>
 
-            <br />
+            <form onSubmit={addTodo}>
+                <div className="form-group">
+                    <label htmlFor="title">Task name</label>
+                    <input
+                        id="title"
+                        type="text"
+                        placeholder="What needs to get done?"
+                        value={title}
+                        onChange={e => setTitle(e.target.value)}
+                    />
+                </div>
 
-            <input
-                id="des"
-                style={{ padding: 10, margin: 10 }}
-                type="text"
-                placeholder="description"
-                value={description}
-                onChange={function(e) {
-                    setDescription(e.target.value);
-                }}
-            />
+                <div className="form-group">
+                    <label htmlFor="description">A little description</label>
+                    <textarea
+                        id="description"
+                        placeholder="Add some details..."
+                        value={description}
+                        onChange={e => setDescription(e.target.value)}
+                        rows="3"
+                    />
+                </div>
 
-            <br />
+                <button className="add-button" type="submit">
+                    <span>＋</span> Add my task
+                </button>
 
-            <button
-                style={{ padding: 10, margin: 10 }}
-                onClick={addTodo}
-            >
-                Add a todo
-            </button>
-        </div>
+                {message && (
+                    <p className="form-message">{message}</p>
+                )}
+            </form>
+        </section>
     );
 }
