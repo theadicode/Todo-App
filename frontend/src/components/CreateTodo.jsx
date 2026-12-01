@@ -1,4 +1,9 @@
 
+
+
+
+
+
 import { useState } from "react";
 
 export function CreateTodo(props) {
@@ -7,7 +12,7 @@ export function CreateTodo(props) {
     const [description, setDescription] = useState("");
 
     async function addTodo() {
-        const res = await fetch("http://localhost:3000/todo", {
+        const res = await fetch("https://todo-app-ebfg.onrender.com/todo", {
             method: "POST",
             body: JSON.stringify({
                 title: title,

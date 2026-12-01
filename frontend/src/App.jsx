@@ -9,7 +9,7 @@ function App() {
   const [todos, setTodos] = useState([]);
 
   function fetchTodos() {
-    fetch("http://localhost:3000/todos")
+    fetch("https://todo-app-ebfg.onrender.com/todos")
       .then(async function(res) {
         const json = await res.json();
         setTodos(json.todos);

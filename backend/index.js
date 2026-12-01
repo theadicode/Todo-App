@@ -10,6 +10,13 @@ app.use(express.json());
 app.use(cors());
 
 // Create a new todo
+
+
+
+
+
+
+
 app.post("/todo", async function (req, res) {
     const createPayload = req.body;
     const parsePayload = createTodo.safeParse(createPayload);

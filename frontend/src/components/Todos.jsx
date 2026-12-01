@@ -1,9 +1,9 @@
 
- }
+ 
 export function Todos({ todos = [], onTodoUpdated }) {
 
     async function markCompleted(id) {
-        const res = await fetch("http://localhost:3000/completed", {
+        const res = await fetch("https://todo-app-ebfg.onrender.com/completed", {
             method: "PUT",
             body: JSON.stringify({
                 id: id
