@@ -326,6 +326,33 @@ button {
   color: #54845B;
 }
 
+/* DELETE BUTTON */
+
+.delete-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 16px;
+  border: 1px solid #F2C5CE;
+  border-radius: 12px;
+  background: #FFF1F3;
+  color: #C45B70;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.delete-button:hover {
+  background: #FCE0E6;
+  border-color: #E9A6B5;
+  transform: translateY(-2px);
+}
+
+.delete-button:active {
+  transform: scale(0.98);
+}
+
 /* EMPTY STATE */
 
 .empty-state {

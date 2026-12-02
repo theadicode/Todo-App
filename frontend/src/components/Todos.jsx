@@ -1,13 +1,10 @@
 
-
 export function Todos({ todos = [], onTodoUpdated }) {
 
     async function markCompleted(id) {
         const res = await fetch("https://todo-app-ebfg.onrender.com/completed", {
             method: "PUT",
-            body: JSON.stringify({
-                id: id
-            }),
+            body: JSON.stringify({ id: id }),
             headers: {
                 "Content-type": "application/json"
             }
@@ -17,6 +14,27 @@ export function Todos({ todos = [], onTodoUpdated }) {
 
         if (!res.ok) {
             alert(json.msg || "Could not update Todo");
+            return;
+        }
+
+        onTodoUpdated();
+    }
+
+    async function deleteTodo(id) {
+        const confirmDelete = window.confirm(
+            "Are you sure you want to delete this task?"
+        );
+
+        if (!confirmDelete) return;
+
+        const res = await fetch(`https://todo-app-ebfg.onrender.com/todo/${id}`, {
+            method: "DELETE"
+        });
+
+        const json = await res.json();
+
+        if (!res.ok) {
+            alert(json.msg || "Could not delete Todo");
             return;
         }
 
@@ -63,9 +81,17 @@ export function Todos({ todos = [], onTodoUpdated }) {
                                 ? "All done! ✓"
                                 : "Mark as completed →"}
                         </button>
+
+                        <button
+                            className="delete-button"
+                            onClick={() => deleteTodo(todo._id)}
+                        >
+                            Delete task 
+                        </button>
                     </div>
                 );
             })}
         </div>
     );
 }
+
