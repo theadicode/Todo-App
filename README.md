@@ -1,10 +1,8 @@
-## Todo app
 
-This project contains a simple to do application It has the following features-
+# Todo App 💜
 
-- Anyone can create a todo
-- Anyone can see their existing todo
-- Anyone can mark a to do as done
+A full-stack Todo application built with React, Node.js, Express and MongoDB.
 
-// initialise a node project
-// put a package.json
+## 🚀 Live Demo
+
+[Click here to use the Todo App](https://todo-a8ekxf8hk-theadicode.vercel.app/)
