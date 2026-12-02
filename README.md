@@ -5,4 +5,4 @@ A full-stack Todo application built with React, Node.js, Express and MongoDB.
 
 ## 🚀 Live Demo
 
-[Click here to use the Todo App](https://todo-a8ekxf8hk-theadicode.vercel.app/)
+[Click here to use the Todo App](https://todo-app-pi-two-13.vercel.app/)
